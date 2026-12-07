@@ -295,7 +295,7 @@ def generate_html_report(deals_data: dict, status_data: dict, report_dir: str) -
         <span class="badge" style="background: rgba(255,255,255,0.25); margin-bottom: 12px;">Familien-Einkaufsbericht</span>
         <h1>Wochenangebote & Preisvergleich: KW {kw} ({year})</h1>
         <div class="header-meta">
-            <span>📅 <strong>Gültigkeit:</strong> 09.11.2026 – 14.11.2026</span>
+            <span>📅 <strong>Gültigkeit:</strong> {deals_data.get('validity', '')}</span>
             <span>📍 <strong>Region:</strong> 38685 Langelsheim (Niedersachsen)</span>
             <span>🛒 <strong>Märkte:</strong> Netto, ALDI Nord, PENNY, REWE</span>
             <span>💰 <strong>Budget:</strong> 100,00 € Limit</span>
@@ -306,10 +306,8 @@ def generate_html_report(deals_data: dict, status_data: dict, report_dir: str) -
     <div class="plan-box" style="background: #eff6ff; border-color: #bfdbfe;">
         <h3 style="color: var(--primary); margin-bottom: 8px;">📊 Wochen-Fazit für die Familie in Langelsheim</h3>
         <p style="font-size: 1.05rem; color: #1e293b;">
-            Diese Woche lohnt sich der Wocheneinkauf in Langelsheim besonders! 
-            Da <strong>ALDI Nord, PENNY und REWE</strong> direkt nebeneinander an der <em>Langen Straße (60–64)</em> und <strong>Netto</strong> an der <em>Ringstraße</em> liegen, 
-            ist eine optimale Kombination ohne Mehrkilometer möglich. 
-            <strong>Absolutes Highlight:</strong> 800g frisches Rinderhackfleisch bei ALDI Nord (7,99 € = 9,99 €/kg) kombiniert mit Barilla-Pasta bei PENNY (0,79 € mit App = 1,58 €/kg) ermöglichen einen riesigen Topf Familien-Bolognese inklusive Portion zum Einfrieren für unter 10 €!
+            Starke Adventswoche (KW {kw}) in Langelsheim! Da <strong>ALDI Nord, PENNY und REWE</strong> direkt nebeneinander an der <em>Langen Straße (60–64)</em> und <strong>Netto</strong> an der <em>Ringstraße</em> liegen, lassen sich die Top-Kracher ideal kombinieren.
+            <strong>Absolute Highlights:</strong> <strong>Kerrygold Butter bei Netto für 1,11 € (mit App 0,88 € / -74 %)</strong>, <strong>frisches Rinderhackfleisch XXL (800 g) bei ALDI Nord &amp; PENNY für je 6,99 € (8,74 €/kg)</strong>, <strong>MILSANI Gouda XXL (600 g) für 2,79 € (4,65 €/kg)</strong> sowie <strong>Iglo 15 Fischstäbchen für 2,79 € (mit App 2,49 €)</strong>!
         </p>
     </div>
 
@@ -372,51 +370,51 @@ def generate_html_report(deals_data: dict, status_data: dict, report_dir: str) -
         </thead>
         <tbody>
             <tr>
-                <td><strong>Hackfleisch & Fleisch</strong></td>
+                <td><strong>Hackfleisch &amp; Fleisch</strong></td>
                 <td>
-                    • <strong>ALDI Nord:</strong> Rinderhack XXL 800g für <strong>7,99 € (9,99 €/kg)</strong><br>
-                    • <strong>Netto:</strong> Schweinenacken o.K. 1kg für <strong>5,49 € (5,49 €/kg)</strong><br>
-                    • <strong>REWE:</strong> Schweinenacken Theke für <strong>8,80 €/kg</strong>
+                    • <strong>Netto:</strong> Hackfleisch gemischt 500 g für <strong>3,49 € (6,98 €/kg)</strong><br>
+                    • <strong>ALDI Nord &amp; PENNY:</strong> Reines Rinderhack XXL 800 g für <strong>6,99 € (8,74 €/kg)</strong><br>
+                    • <strong>REWE:</strong> Hackfleisch gemischt 250 g für <strong>2,49 € (9,96 €/kg)</strong>
                 </td>
-                <td><span class="badge badge-schnaeppchen">ALDI Nord & Netto</span></td>
-                <td>Für Bolognese unbedingt zu <strong>ALDI Nord</strong> (reines Rind unter 10 €/kg). Für Braten/Gulasch zu <strong>Netto</strong> (3,31 €/kg Ersparnis ggü. REWE).</td>
+                <td><span class="badge badge-schnaeppchen">Netto &amp; ALDI/PENNY</span></td>
+                <td>Für gemischtes Hack spart <strong>Netto</strong> fast 3,00 €/kg gegenüber REWE! Für reine Rinder-Bolognese sind <strong>ALDI Nord</strong> und <strong>PENNY</strong> (je 8,74 €/kg) unschlagbar.</td>
             </tr>
             <tr>
-                <td><strong>Pasta (Nudeln)</strong></td>
+                <td><strong>Markenbutter &amp; Streichfett</strong></td>
                 <td>
-                    • <strong>PENNY:</strong> Barilla Pasta 500g für <strong>0,79 € (1,58 €/kg)</strong> mit App<br>
-                    • <strong>Discounter-Normalpreis:</strong> Eigenmarken liegen bei 0,79 € (1,58 €/kg)
+                    • <strong>Netto:</strong> Kerrygold Butter 250 g für <strong>1,11 € (mit App 0,88 € = 3,52 €/kg!)</strong><br>
+                    • <strong>REWE:</strong> Weihenstephan Butter 250 g für <strong>1,11 € (+ 0,10 € Bonus)</strong><br>
+                    • <strong>PENNY:</strong> Arla Kærgården 200 g für <strong>1,29 € (mit App 1,19 € = 5,95 €/kg)</strong>
+                </td>
+                <td><span class="badge badge-schnaeppchen">Netto (App)</span></td>
+                <td><strong>0,88 € für Kerrygold mit Netto-App (-74 %)</strong> ist ein absoluter Jahrestiefpreis – direkt 4 Packungen für Adventsbäckerei &amp; Tiefkühlfach sichern!</td>
+            </tr>
+            <tr>
+                <td><strong>Obst-Duell (Bananen &amp; Orangen)</strong></td>
+                <td>
+                    • <strong>Netto:</strong> BioBio Bio-Bananen für <strong>1,29 €/kg</strong> (statt REWE Chiquita 1,99 €/kg)<br>
+                    • <strong>PENNY:</strong> Saftorangen 1,5 kg für <strong>1,59 € (1,06 €/kg)</strong> (statt REWE 2,49 € = 1,66 €/kg)
+                </td>
+                <td><span class="badge badge-schnaeppchen">Netto &amp; PENNY</span></td>
+                <td>Bio-Bananen bei Netto 70 Cent/kg günstiger als Markenware bei REWE; Orangen-Netz bei PENNY volle 0,90 € günstiger als nebenan bei REWE.</td>
+            </tr>
+            <tr>
+                <td><strong>Schnittkäse &amp; Frischkäse</strong></td>
+                <td>
+                    • <strong>ALDI Nord:</strong> MILSANI Gouda XXL 600 g für <strong>2,79 € (4,65 €/kg)</strong><br>
+                    • <strong>REWE:</strong> Arla Buko Frischkäse 200 g für <strong>0,88 € (4,40 €/kg)</strong>
+                </td>
+                <td><span class="badge badge-schnaeppchen">ALDI Nord &amp; REWE</span></td>
+                <td>Beide unter 4,70 €/kg – ideal für Pausenbrote, Überbackenes und cremige Pastasoßen.</td>
+            </tr>
+            <tr>
+                <td><strong>Bio-Cherrytomaten</strong></td>
+                <td>
+                    • <strong>PENNY:</strong> Naturgut Bio-Cherry-Romatomaten 250 g für <strong>1,00 € (4,00 €/kg)</strong><br>
+                    • <strong>REWE:</strong> REWE Bio Cherry Tomaten 250 g für <strong>1,29 € (5,16 €/kg)</strong>
                 </td>
                 <td><span class="badge badge-schnaeppchen">PENNY</span></td>
-                <td>Marken-Pasta von Barilla zum selben Preis wie No-Name-Discounterware. Unbedingt bei PENNY mitnehmen!</td>
-            </tr>
-            <tr>
-                <td><strong>Tomaten & Gemüse</strong></td>
-                <td>
-                    • <strong>Netto:</strong> Mini-Pflaumentomaten XXL 1kg für <strong>3,99 € (3,99 €/kg)</strong><br>
-                    • <strong>PENNY:</strong> Bio-Cherry-Romatomaten 250g für <strong>1,19 € (4,76 €/kg)</strong><br>
-                    • <strong>REWE:</strong> Mini Cherry Rispentomaten 200g für <strong>1,79 € (8,95 €/kg)</strong>
-                </td>
-                <td><span class="badge badge-schnaeppchen">Netto</span></td>
-                <td><strong>Netto schlägt REWE um 55 % beim Kilopreis!</strong> Die 1-kg-Schale bei Netto ist perfekt für Salate und frische Tomatensoßen.</td>
-            </tr>
-            <tr>
-                <td><strong>Butter & Milch</strong></td>
-                <td>
-                    • <strong>PENNY:</strong> Deutsche Markenbutter 250g für <strong>1,15 € (4,60 €/kg)</strong><br>
-                    • <strong>ALDI Nord:</strong> Landliebe haltbare Landmilch 1L für <strong>0,88 €/L</strong>
-                </td>
-                <td><span class="badge badge-schnaeppchen">PENNY & ALDI</span></td>
-                <td>Butter für 1,15 € ist historischer Tiefpreis (oft 1,69–2,29 €). Markenmilch bei ALDI für 0,88 € schlägt Discounter-Preise.</td>
-            </tr>
-            <tr>
-                <td><strong>Markenkäse (Kerrygold)</strong></td>
-                <td>
-                    • <strong>ALDI Nord:</strong> 150g Scheiben/gerieben für <strong>1,39 € (9,27 €/kg)</strong><br>
-                    • <strong>REWE:</strong> 150g Scheiben/gerieben für <strong>1,59 € (10,60 €/kg)</strong>
-                </td>
-                <td><span class="badge badge-schnaeppchen">ALDI Nord</span></td>
-                <td>Exakt gleiches Produkt, bei ALDI 20 Cent günstiger als bei REWE.</td>
+                <td>Gleiche Bio-Packungsgröße, aber bei PENNY glatte 1,00 € (22 % günstiger als bei REWE).</td>
             </tr>
         </tbody>
     </table>
@@ -459,38 +457,38 @@ def generate_html_report(deals_data: dict, status_data: dict, report_dir: str) -
     </table>
 
     <!-- SECTION E & F: ESSENSPLANUNG -->
-    <h2>🍳 Familien-Essensplan (Passend zu den Angeboten)</h2>
+    <h2>🍳 Familien-Essensplan (Passend zu den KW-{kw}-Angeboten)</h2>
     <div class="plan-box">
         <div class="plan-day">
             <div class="day-badge">Tag 1 (Mo)</div>
             <div class="day-content">
-                <h4>Großer Topf Familien-Bolognese mit Pasta (Vorkochen & Einfrieren)</h4>
-                <p><strong>Zutaten aus den Angeboten:</strong> ALDI Rinderhackfleisch XXL 800g (7,99 €) + PENNY Barilla Pasta 500g (0,79 €) + Netto Pflaumentomaten & Zwiebeln.<br>
-                <em>Tipp:</em> Direkt die doppelte Menge kochen und 2 Portionen für stressige Tage einfrieren!</p>
+                <h4>Großer Topf Familien-Bolognese mit Barilla Collezione Pasta (Vorkochen &amp; Einfrieren)</h4>
+                <p><strong>Zutaten aus den Angeboten:</strong> ALDI Rinderhackfleisch XXL 800 g (6,99 €) + ALDI Suppengemüse 800 g (1,29 €) + ALDI Rote Zwiebeln 1 kg (0,99 €) + Netto Barilla Collezione Pasta (1,49 €).<br>
+                <em>Tipp:</em> Aus den 800 g Rinderhack direkt die doppelte Menge Bolognese kochen und 2–3 Portionen einfrieren!</p>
             </div>
         </div>
         <div class="plan-day">
             <div class="day-badge">Tag 2 (Di)</div>
             <div class="day-content">
-                <h4>Knusprige Hähnchenschenkel aus dem Ofen mit Kartoffeln & Möhren</h4>
-                <p><strong>Zutaten aus den Angeboten:</strong> PENNY Mühlenhof Hähnchenschenkel XXL 2kg (6,49 € = 3,25 €/kg!) + ALDI Speisekartoffeln XXL (3,33 € für 5kg) + ALDI Bio-Möhren (1,11 €).<br>
-                <em>Familien-Urteil:</em> Extrem sättigend, gesund und mit unter 4 Euro Gesamtkosten für 3 Personen unschlagbar günstig.</p>
+                <h4>Knusprige Iglo Fischstäbchen mit Salzkartoffeln &amp; Bio-Gurkensalat</h4>
+                <p><strong>Zutaten aus den Angeboten:</strong> Netto Iglo 15 Fischstäbchen (2,79 € / mit App 2,49 €) + ALDI Speisekartoffeln La Vie 1,5 kg (1,49 €) + ALDI Bio-Salatgurke (0,79 €).<br>
+                <em>Kinder-Hit:</em> Schnell gemacht, ausgewogen und für rund 5 Euro für die ganze Familie auf dem Tisch.</p>
             </div>
         </div>
         <div class="plan-day">
             <div class="day-badge">Tag 3 (Mi)</div>
             <div class="day-content">
-                <h4>Schnelle Penne mit Tomaten-Frischkäse-Soße & überbackenem Gouda</h4>
-                <p><strong>Zutaten aus den Angeboten:</strong> PENNY Barilla Penne (0,79 €) + Netto Mini-Pflaumentomaten (1,00 € Anteil) + Netto Gutes Land Gouda Jung (1,99 €).<br>
-                <em>Kinder-Favorit:</em> Mild, cremig, vegetarisch und in 15 Minuten auf dem Tisch.</p>
+                <h4>Cremige Cherrytomaten-Frischkäse-Pasta mit überbackenem Gouda</h4>
+                <p><strong>Zutaten aus den Angeboten:</strong> Netto Barilla Pasta (1,49 €) + 2x PENNY Bio-Cherry-Romatomaten (2,00 €) + REWE Arla Buko Frischkäse (0,88 €) + ALDI MILSANI Gouda XXL (2,79 € Vorratspack).<br>
+                <em>Familien-Liebling:</em> Mild-fruchtige Tomatensoße, in 15 Minuten fertig.</p>
             </div>
         </div>
         <div class="plan-day">
             <div class="day-badge">Tag 4 (Do)</div>
             <div class="day-content">
-                <h4>Herzhafter Wirsing-Kartoffel-Eintopf mit Hack-Bällchen</h4>
-                <p><strong>Zutaten aus den Angeboten:</strong> ALDI Wirsingkohl (0,99 €) + ALDI Speisekartoffeln + Rest Hackfleisch / Mett.<br>
-                <em>Herbst-Klassiker:</em> Wärmend, reich an Vitamin C und regional aus Niedersachsen.</p>
+                <h4>Zarte Puten-Paprika-Rahmpfanne mit Rest-Kartoffeln oder Reis</h4>
+                <p><strong>Zutaten aus den Angeboten:</strong> ALDI Puten-Geschnetzeltes 350 g (2,99 €) + PENNY Paprika-Mix XXL 1 kg (2,99 €) + ALDI MILSANI Schlagsahne XXL 3er-Pack (1,99 €).<br>
+                <em>Vorrat inklusive:</em> Vom 1-kg-Paprika-Netz bleibt reichlich Rohkost für die Kita- und Frühstücksbox übrig.</p>
             </div>
         </div>
     </div>
@@ -499,28 +497,28 @@ def generate_html_report(deals_data: dict, status_data: dict, report_dir: str) -
     <h2>💰 Budget-Check (100 € Wochenbudget)</h2>
     <div class="budget-grid">
         <div class="budget-stat">
-            <div class="val" style="color: #22c55e;">23,49 €</div>
-            <div class="lbl">Kosten für 4 Hauptgerichte</div>
+            <div class="val" style="color: #22c55e;">30,96 €</div>
+            <div class="lbl">4 Hauptgerichte (inkl. XXL-Vorräte)</div>
         </div>
         <div class="budget-stat">
-            <div class="val" style="color: #3b82f6;">~32,00 €</div>
-            <div class="lbl">Frühstück, Brot, Obst, Milch</div>
+            <div class="val" style="color: #3b82f6;">~26,50 €</div>
+            <div class="lbl">Frühstück, Butter, Obst &amp; Saft</div>
         </div>
         <div class="budget-stat">
-            <div class="val" style="color: #1e3a8a;">~55,49 €</div>
+            <div class="val" style="color: #1e3a8a;">~57,46 €</div>
             <div class="lbl">Gesamter Wocheneinkauf</div>
         </div>
         <div class="budget-stat">
-            <div class="val" style="color: #15803d;">+44,51 €</div>
+            <div class="val" style="color: #15803d;">+42,54 €</div>
             <div class="lbl">Budget-Puffer (von 100 €)</div>
         </div>
     </div>
     <div class="plan-box" style="background: #f0fdf4; border-color: #bbf7d0;">
-        <h4 style="color: #15803d; margin-bottom: 6px;">Budget-Einschätzung: Hervorragend eingehalten!</h4>
+        <h4 style="color: #15803d; margin-bottom: 6px;">Budget-Einschätzung: Locker im 100-€-Rahmen!</h4>
         <p style="color: #166534; font-size: 0.95rem;">
-            Durch die gezielte Nutzung der XXL-Angebote bei ALDI Nord (Hackfleisch 9,99 €/kg) und PENNY (Hähnchen 3,25 €/kg) sowie der Barilla-Pasta-Aktion 
-            bleiben von eurem 100-Euro-Familienbudget nach Abzug aller 4 Hauptmahlzeiten noch <strong>über 44 Euro Spielraum</strong> für Vorräte, Snacks und Wochenend-Besorgungen übrig. 
-            Eure Gesamtersparnis gegenüber dem Normalpreis beträgt ca. <strong>24,80 €</strong>.
+            Durch die Kombination aus Rinderhack XXL (6,99 €), Kerrygold-Butter (1,11 € bzw. 0,88 € mit App), Gouda XXL (2,79 €) und Iglo Fischstäbchen (2,79 €)
+            bleiben vom 100-Euro-Wochenbudget noch <strong>über 42 Euro Puffer</strong> für Backzutaten, Getränke und Nikolaus-/Adventsextras übrig.
+            Die rechnerische Ersparnis gegenüber den Normalpreisen/UVPs liegt bei rund <strong>27,40 €</strong>.
         </p>
     </div>
 

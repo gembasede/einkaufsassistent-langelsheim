@@ -16,110 +16,124 @@ img_out_dir = os.path.join(pdf_dir, "images")
 os.makedirs(img_out_dir, exist_ok=True)
 
 crops = [
-    # ALDI NORD (Page 1)
+    # ALDI NORD
     {
-        "id": "aldi_clementinen",
+        "id": "aldi_rinderhack_xxl",
         "pdf": "ALDI_Nord.pdf",
         "page": 1,
-        "bbox": [0.05, 0.25, 0.33, 0.42],
-        "name": "Clementinen 1kg (ALDI)"
+        "bbox": [0.05, 0.41, 0.34, 0.59],
+        "name": "Rinderhackfleisch XXL 800g (ALDI)"
     },
     {
-        "id": "aldi_minutensteaks",
+        "id": "aldi_gouda_xxl",
         "pdf": "ALDI_Nord.pdf",
         "page": 1,
-        "bbox": [0.05, 0.42, 0.33, 0.59],
-        "name": "Minutensteaks 400g (ALDI)"
+        "bbox": [0.36, 0.36, 0.65, 0.57],
+        "name": "MILSANI Gouda XXL 600g (ALDI)"
     },
     {
-        "id": "aldi_baerenmarke_milch",
+        "id": "aldi_kartoffeln",
         "pdf": "ALDI_Nord.pdf",
-        "page": 1,
-        "bbox": [0.36, 0.22, 0.65, 0.39],
-        "name": "Bärenmarke Milch 1L (ALDI)"
+        "page": 2,
+        "bbox": [0.03, 0.65, 0.49, 0.95],
+        "name": "Speisekartoffeln La Vie 1,5kg (ALDI)"
     },
     {
-        "id": "aldi_rougette",
+        "id": "aldi_putengeschnetzeltes",
         "pdf": "ALDI_Nord.pdf",
-        "page": 1,
-        "bbox": [0.75, 0.22, 0.95, 0.39],
-        "name": "Rougette Ofenkäse (ALDI)"
-    },
-    {
-        "id": "aldi_prinzenrolle",
-        "pdf": "ALDI_Nord.pdf",
-        "page": 1,
-        "bbox": [0.65, 0.40, 0.95, 0.58],
-        "name": "Prinzenrolle 400g (ALDI)"
-    },
-    
-    # PENNY (Page 1)
-    {
-        "id": "penny_avocado",
-        "pdf": "PENNY.pdf",
-        "page": 1,
-        "bbox": [0.57, 0.45, 0.98, 0.63],
-        "name": "Avocado Hass (PENNY)"
-    },
-    {
-        "id": "penny_bauer_joghurt",
-        "pdf": "PENNY.pdf",
-        "page": 1,
-        "bbox": [0.03, 0.64, 0.33, 0.95],
-        "name": "Der Grosse Bauer Joghurt (PENNY)"
-    },
-    {
-        "id": "penny_haribo",
-        "pdf": "PENNY.pdf",
-        "page": 1,
-        "bbox": [0.35, 0.64, 0.64, 0.95],
-        "name": "Haribo Fruchtgummi (PENNY)"
+        "page": 4,
+        "bbox": [0.03, 0.32, 0.34, 0.53],
+        "name": "Puten-Geschnetzeltes 350g (ALDI)"
     },
 
-    # NETTO (Page 1)
+    # PENNY
+    {
+        "id": "penny_kaergarden",
+        "pdf": "PENNY.pdf",
+        "page": 1,
+        "bbox": [0.03, 0.41, 0.34, 0.64],
+        "name": "Arla Kærgården (PENNY)"
+    },
+    {
+        "id": "penny_laetta",
+        "pdf": "PENNY.pdf",
+        "page": 1,
+        "bbox": [0.34, 0.64, 0.65, 0.95],
+        "name": "Lätta Halbfettmargarine (PENNY)"
+    },
+    {
+        "id": "penny_paprika_mix",
+        "pdf": "PENNY.pdf",
+        "page": 4,
+        "bbox": [0.10, 0.16, 0.88, 0.35],
+        "name": "Paprika-Mix XXL 1kg (PENNY)"
+    },
+    {
+        "id": "penny_bio_tomaten",
+        "pdf": "PENNY.pdf",
+        "page": 4,
+        "bbox": [0.03, 0.36, 0.48, 0.68],
+        "name": "Naturgut Bio-Cherry-Romatomaten (PENNY)"
+    },
+
+    # NETTO MARKEN-DISCOUNT
+    {
+        "id": "netto_kerrygold",
+        "pdf": "Netto_Marken_Discount.pdf",
+        "page": 1,
+        "bbox": [0.36, 0.27, 0.58, 0.57],
+        "name": "Kerrygold Irische Butter (Netto)"
+    },
+    {
+        "id": "netto_schweinenacken",
+        "pdf": "Netto_Marken_Discount.pdf",
+        "page": 1,
+        "bbox": [0.02, 0.58, 0.36, 0.78],
+        "name": "Schweine-Nacken ohne Knochen (Netto)"
+    },
+    {
+        "id": "netto_bio_bananen",
+        "pdf": "Netto_Marken_Discount.pdf",
+        "page": 1,
+        "bbox": [0.01, 0.19, 0.36, 0.57],
+        "name": "BioBio Bio Bananen (Netto)"
+    },
+    {
+        "id": "netto_fischstaebchen",
+        "pdf": "Netto_Marken_Discount.pdf",
+        "page": 2,
+        "bbox": [0.66, 0.26, 0.98, 0.49],
+        "name": "Iglo 15 Fischstäbchen (Netto)"
+    },
     {
         "id": "netto_hackfleisch",
         "pdf": "Netto_Marken_Discount.pdf",
-        "page": 1,
-        "bbox": [0.02, 0.16, 0.34, 0.36],
-        "name": "Hackfleisch gemischt 500g (Netto)"
-    },
-    {
-        "id": "netto_mueller_ecke",
-        "pdf": "Netto_Marken_Discount.pdf",
-        "page": 1,
-        "bbox": [0.02, 0.36, 0.34, 0.55],
-        "name": "Müller Joghurt mit der Ecke (Netto)"
-    },
-    {
-        "id": "netto_fol_epi",
-        "pdf": "Netto_Marken_Discount.pdf",
-        "page": 1,
-        "bbox": [0.02, 0.56, 0.34, 0.72],
-        "name": "Fol Epi Käsescheiben (Netto)"
+        "page": 6,
+        "bbox": [0.03, 0.27, 0.66, 0.48],
+        "name": "Gut Ponholz Hackfleisch gemischt (Netto)"
     },
 
-    # REWE (Page 1)
+    # REWE
     {
-        "id": "rewe_grapefruit",
+        "id": "rewe_buko",
         "pdf": "REWE.pdf",
         "page": 1,
-        "bbox": [0.34, 0.60, 0.65, 0.76],
-        "name": "Grapefruit rot (REWE)"
+        "bbox": [0.34, 0.78, 0.66, 0.97],
+        "name": "Arla Buko Frischkäse (REWE)"
     },
     {
-        "id": "rewe_milram",
+        "id": "rewe_haribo",
         "pdf": "REWE.pdf",
         "page": 1,
-        "bbox": [0.01, 0.57, 0.33, 0.76],
-        "name": "Milram Frühlingsquark (REWE)"
+        "bbox": [0.66, 0.32, 0.98, 0.52],
+        "name": "Haribo Goldbären / Crazy Crunchies (REWE)"
     },
     {
-        "id": "rewe_kinder",
+        "id": "rewe_weihenstephan_butter",
         "pdf": "REWE.pdf",
-        "page": 1,
-        "bbox": [0.67, 0.76, 0.98, 0.95],
-        "name": "Kinder Bueno / Country (REWE)"
+        "page": 5,
+        "bbox": [0.74, 0.50, 0.99, 0.74],
+        "name": "Weihenstephan Butter (REWE)"
     }
 ]
 
@@ -132,13 +146,13 @@ for c in crops:
         continue
     doc = pymupdf.open(pdf_path)
     page = doc[c["page"] - 1]
-    
+
     rect = page.rect
     w, h = rect.width, rect.height
-    
+
     x0, y0, x1, y1 = c["bbox"]
     crop_rect = pymupdf.Rect(x0 * w, y0 * h, x1 * w, y1 * h)
-    
+
     pix = page.get_pixmap(clip=crop_rect, dpi=200)
     out_file = os.path.join(img_out_dir, f"{c['id']}.jpg")
     pix.save(out_file)

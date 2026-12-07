@@ -4,6 +4,17 @@ Alle relevanten Änderungen an diesem Projekt werden in dieser Datei dokumentier
 
 ## [Unreleased]
 ### Added
+- **Wöchentliches Update KW 50 (07.12.2026 – 12.12.2026) & Automatische Seitenzahl-Erkennung:**
+  - `scripts/download_prospekte.py` ermittelt die tatsächliche Seitenzahl jedes Prospekts jetzt vollautomatisch online (inkl. Binärsuche-Fallback), statt an festen Seitenzahlen der Vorwoche zu scheitern.
+  - Alle 4 Original-Prospekte für KW 50 heruntergeladen und physisch verifiziert (insgesamt 187 Seiten):
+    - ALDI Nord: 44 Seiten (6,21 MB)
+    - PENNY: 46 Seiten (6,36 MB)
+    - Netto Marken-Discount: 71 Seiten (9,86 MB)
+    - REWE: 26 Seiten (4,32 MB)
+  - 36 echte Lebensmittelangebote für KW 50 erfasst und Grundpreise mathematisch geprüft (u. a. Kerrygold Butter 1,11 € / mit App 0,88 €, ALDI & PENNY Rinderhack XXL 6,99 € = 8,74 €/kg, Netto Hackfleisch gemischt 6,98 €/kg, MILSANI Gouda XXL 4,65 €/kg, Iglo 15 Fischstäbchen 2,79 € / mit App 2,49 €, REWE Buko 0,88 €).
+  - 16 hochauflösende Original-Produktbilder aus den KW-50-Prospekten zugeschnitten.
+  - Neuer visueller Wochenbericht (`wochenbericht.html`, `wochenbericht.pdf`) sowie aktualisierte Online-Web-App (`web/index.html`) inkl. 187 Blätterseiten, Händlervergleich und 4-Tage-Familien-Essensplan für KW 50 erstellt.
+  - Bereinigung alter Bild- und Prospektseiten in `web/` vor dem Neurendern ergänzt.
 - **Schnell-Eingabe direkt im Prospekt-Blätterkatalog (Floating `+`-Button & Bottom Sheet):**
   - Über jeder Prospektseite schwebt unten rechts ein grüner `+`-Knopf, der ein kleines Eingabefenster von unten über den Prospekt schiebt, ohne den Tab zu wechseln.
   - Felder für freien Artikelnamen, vorausgewählten Markt (passend zum gerade offenen Prospekt, frei änderbar) und optionalen Preis (rechnet direkt ins 100-€-Budget mit ein).

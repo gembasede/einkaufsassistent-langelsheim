@@ -37,7 +37,8 @@
 - [x] Vercel-Projekt `einkaufsassistent-langelsheim` angelegt und Team-Autorisierung abgeschlossen
 
 ## Wöchentliche Routine & Status
-- [x] Dynamische Wochenberechnung in allen Skripten implementiert (kein starres Hardcoding mehr)
+- [x] Dynamische Wochenberechnung und automatische Seitenzahl-Erkennung in `download_prospekte.py` implementiert
 - [x] KW 48 (23.11.2026 – 28.11.2026) vollständig verarbeitet: 134 Seiten Prospekte, 27 Deals validiert, 14 Bilder zugeschnitten, Wochenbericht & PWA aktualisiert
 - [x] Prospekt-Blätterkatalog erweitert: Schwebender `+`-Knopf mit Eingabefenster (Artikel, vorausgewählter Markt, optionaler Preis) & automatisches Merken der Seite pro Markt
-- [ ] Essensplan-Tab künftig dynamisch aus den aktuellen Wochenangeboten generieren
+- [x] KW 50 (07.12.2026 – 12.12.2026) vollständig verarbeitet: 187 Seiten Prospekte, 36 Deals validiert, 16 Produktbilder zugeschnitten, Wochenbericht & Online-PWA aktualisiert
+- [ ] Angebots-Extraktion und Essensplan künftig per KI/OCR vollautomatisch aus den neuen PDF-Seiten ableiten

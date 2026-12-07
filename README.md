@@ -23,7 +23,7 @@ Ein vollautomatischer Einkaufs- und Angebotsassistent für Familien in **Langels
 Die Web-App im Ordner `web/` ist speziell für Smartphones optimiert:
 1. **🔥 Angebote:** Schnäppchen mit Originalbildern, Grundpreisen und Marktfiltern.
 2. **🛒 Interaktive Einkaufsliste:** Deals mit 1 Klick hinzufügen, nach Supermarkt sortiert abhaken und Live-Gesamtsumme sehen (gespeichert in `localStorage`).
-3. **📖 Prospekt-Blätterkatalog:** Schnelles, flüssiges Durchblättern aller 195 Prospektseiten direkt im Browser ohne 10-MB-Downloads.
+3. **📖 Prospekt-Blätterkatalog:** Schnelles, flüssiges Durchblättern aller aktuellen Prospektseiten (KW 50: 187 Seiten) direkt im Browser inklusive `+`-Schnelleingabe auf die Einkaufsliste.
 4. **🍳 Essensplan:** 4-Tage-Plan mit automatischer Zutatenauswahl für die Einkaufsliste.
 
 ### Schneller Start der Web-App
@@ -75,8 +75,8 @@ einkaufsassistent/
 │   ├── index.html             # App mit Tabs (Deals, Liste, Viewer, Rezepte)
 │   ├── manifest.json          # PWA-Konfiguration (Home-Screen-Installation)
 │   ├── vercel.json            # Vercel Deployment Konfiguration
-│   ├── images/                # 15 zugeschnittene Original-Produktbilder
-│   └── brochures/             # 195 optimierte Blätterseiten + Original-PDFs
+│   ├── images/                # 16 zugeschnittene Original-Produktbilder (KW 50)
+│   └── brochures/             # 187 optimierte Blätterseiten + Original-PDFs
 ├── scripts/
 │   ├── download_prospekte.py  # Autonomer PDF-Downloader
 │   ├── extract_deals.py       # Extraktion & Grundpreisberechnung
@@ -85,5 +85,7 @@ einkaufsassistent/
 │   └── generate_web_app.py    # Generator für die Web-App & Blätterseiten
 └── Prospekte/
     └── 2026/
-        └── KW_46/             # Lokales Archiv der Original-PDFs & Berichte
+        ├── KW_46/             # Lokales Archiv KW 46
+        ├── KW_48/             # Lokales Archiv KW 48
+        └── KW_50/             # Aktuelle Original-PDFs, Bilder & Wochenbericht (KW 50)
 ```

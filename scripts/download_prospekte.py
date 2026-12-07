@@ -6,6 +6,7 @@ Unterstützt vollautomatische, dynamische Wochenberechnung.
 """
 
 import os
+import re
 import sys
 import json
 import time
@@ -18,6 +19,56 @@ from PIL import Image
 HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
 }
+
+
+def _page_exists(url: str) -> bool:
+    """Prüft per kurzem Abruf, ob eine Prospekt-Bildseite existiert."""
+    try:
+        req = urllib.request.Request(url, headers=HEADERS, method="HEAD")
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            return resp.status == 200
+    except Exception:
+        try:
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                return len(resp.read(2048)) > 500
+        except Exception:
+            return False
+
+
+def detect_page_count(slug: str, date_str: str, date_de_str: str, fallback: int) -> int:
+    """Ermittelt dynamisch die tatsächliche Seitenzahl eines Prospekts für die Zielwoche."""
+    source_url = f"https://onlineprospekt.com/prospekte/{slug}/prospekt-{date_de_str}/"
+    url_pattern = f"https://prospekte.com/wp-content/uploads/prospekte/{slug}/{date_str}/prospekt/{{:04d}}.jpg"
+
+    try:
+        req = urllib.request.Request(source_url, headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            html = resp.read().decode("utf-8", errors="ignore")
+        matches = re.findall(rf"{re.escape(slug)}/{re.escape(date_str)}/prospekt/(\d{{4}})\.jpg", html)
+        if not matches:
+            matches = re.findall(r"/(\d{4})\.jpg", html)
+        if matches:
+            detected = max(int(p) for p in matches)
+            if detected > 0:
+                return detected
+    except Exception:
+        pass
+
+    # Fallback: Binäre Suche über die Bild-URLs (1..120)
+    if _page_exists(url_pattern.format(1)):
+        low, high = 1, 120
+        best = 1
+        while low <= high:
+            mid = (low + high) // 2
+            if _page_exists(url_pattern.format(mid)):
+                best = mid
+                low = mid + 1
+            else:
+                high = mid - 1
+        return best
+
+    return fallback
 
 def get_target_week_config(custom_monday: str = None) -> dict:
     """
@@ -42,12 +93,15 @@ def get_target_week_config(custom_monday: str = None) -> dict:
     date_de_str = target_monday.strftime("%d-%m-%Y")
     validity = f"{target_monday.strftime('%d.%m.%Y')} – {target_saturday.strftime('%d.%m.%Y')}"
 
-    # Bekannte Seitenzahlen für KW 48 (23.11.2026), ansonsten dynamische Erkennung
+    fallbacks = {
+        "ALDI_Nord": ("aldi-nord", 44),
+        "PENNY": ("penny", 46),
+        "Netto_Marken_Discount": ("netto", 71),
+        "REWE": ("rewe", 26),
+    }
     page_counts = {
-        "ALDI_Nord": 49,
-        "PENNY": 17,
-        "Netto_Marken_Discount": 36,
-        "REWE": 32
+        key: detect_page_count(slug, date_str, date_de_str, fb)
+        for key, (slug, fb) in fallbacks.items()
     }
 
     return {

@@ -22,6 +22,9 @@ def setup_web_assets(project_root: str, report_dir: str, web_dir: str):
     os.makedirs(dst_images, exist_ok=True)
     
     if os.path.exists(src_images):
+        for old_img in os.listdir(dst_images):
+            if old_img.lower().endswith(('.jpg', '.png', '.webp')):
+                os.remove(os.path.join(dst_images, old_img))
         for img in os.listdir(src_images):
             if img.lower().endswith(('.jpg', '.png', '.webp')):
                 shutil.copy2(os.path.join(src_images, img), os.path.join(dst_images, img))
@@ -45,6 +48,9 @@ def setup_web_assets(project_root: str, report_dir: str, web_dir: str):
         os.makedirs(store_web_dir, exist_ok=True)
         
         if os.path.exists(pdf_path):
+            for old_page in os.listdir(store_web_dir):
+                if old_page.startswith("p_") and old_page.endswith(".jpg"):
+                    os.remove(os.path.join(store_web_dir, old_page))
             doc = pymupdf.open(pdf_path)
             total_pages = len(doc)
             # Kopiere auch das Original-PDF für direkten Download
@@ -83,7 +89,7 @@ def generate_manifest(web_dir: str):
         "theme_color": "#1e3a8a",
         "icons": [
             {
-                "src": "images/aldi_hackfleisch.jpg",
+                "src": "images/aldi_rinderhack_xxl.jpg",
                 "sizes": "192x192",
                 "type": "image/jpeg"
             }
@@ -782,39 +788,39 @@ def generate_spa_html(deals_data: dict, brochures_manifest: dict, web_dir: str):
         <div id="tab-meals" class="tab-content">
             <div class="meal-card">
                 <div class="meal-day">Montag</div>
-                <div class="meal-title">Großer Topf Familien-Bolognese mit Pasta</div>
+                <div class="meal-title">Großer Topf Familien-Bolognese mit Barilla Pasta</div>
                 <div class="meal-desc">
-                    <strong>Angebote:</strong> ALDI Rinderhackfleisch XXL 800g (7,99 €) + PENNY Barilla Pasta (0,79 €) + Netto Pflaumentomaten & Zwiebeln.<br>
-                    <em>Tipp:</em> Eine Portion direkt für Donnerstag oder die Tiefkühltruhe einfrieren!
+                    <strong>Angebote:</strong> ALDI Rinderhackfleisch XXL 800 g (6,99 €) + ALDI Suppengemüse (1,29 €) &amp; Rote Zwiebeln (0,99 €) + Netto Barilla Collezione Pasta (1,49 €).<br>
+                    <em>Tipp:</em> Aus den 800 g direkt die doppelte Menge kochen und die Hälfte einfrieren!
                 </div>
                 <button class="btn-add-list" onclick="addMealIngredients('bolognese')">+ Zutaten auf Einkaufsliste setzen</button>
             </div>
 
             <div class="meal-card">
                 <div class="meal-day">Dienstag</div>
-                <div class="meal-title">Knusprige Ofen-Hähnchenschenkel mit Kartoffeln</div>
+                <div class="meal-title">Knusprige Iglo Fischstäbchen mit Kartoffeln &amp; Gurkensalat</div>
                 <div class="meal-desc">
-                    <strong>Angebote:</strong> PENNY Mühlenhof Hähnchenschenkel XXL 2kg (6,49 € = 3,25 €/kg) + ALDI Speisekartoffeln XXL (3,33 € für 5kg) + ALDI Möhren (1,11 €).
+                    <strong>Angebote:</strong> Netto Iglo 15 Fischstäbchen (2,79 € / mit App 2,49 €) + ALDI Speisekartoffeln La Vie 1,5 kg (1,49 €) + ALDI Bio-Salatgurke (0,79 €).
                 </div>
-                <button class="btn-add-list" onclick="addMealIngredients('chicken')">+ Zutaten auf Einkaufsliste setzen</button>
+                <button class="btn-add-list" onclick="addMealIngredients('fischstaebchen')">+ Zutaten auf Einkaufsliste setzen</button>
             </div>
 
             <div class="meal-card">
                 <div class="meal-day">Mittwoch</div>
-                <div class="meal-title">Cremige Tomaten-Penne mit überbackenem Gouda</div>
+                <div class="meal-title">Cremige Cherrytomaten-Frischkäse-Pasta mit Gouda</div>
                 <div class="meal-desc">
-                    <strong>Angebote:</strong> PENNY Barilla Penne (0,79 €) + Netto Pflaumentomaten (1,00 € Anteil) + Netto Gutes Land Gouda Jung (1,99 €).
+                    <strong>Angebote:</strong> Netto Barilla Pasta (1,49 €) + PENNY Bio-Cherry-Romatomaten (1,00 €) + REWE Arla Buko Frischkäse (0,88 €) + ALDI MILSANI Gouda XXL 600 g (2,79 €).
                 </div>
                 <button class="btn-add-list" onclick="addMealIngredients('pasta')">+ Zutaten auf Einkaufsliste setzen</button>
             </div>
 
             <div class="meal-card">
                 <div class="meal-day">Donnerstag</div>
-                <div class="meal-title">Wirsing-Kartoffel-Eintopf mit Hackbällchen</div>
+                <div class="meal-title">Zarte Puten-Paprika-Rahmpfanne</div>
                 <div class="meal-desc">
-                    <strong>Angebote:</strong> ALDI Wirsingkohl (0,99 €) + ALDI Speisekartoffeln + Reste vom ALDI Hackfleisch.
+                    <strong>Angebote:</strong> ALDI Puten-Geschnetzeltes 350 g (2,99 €) + PENNY Paprika-Mix XXL 1 kg (2,99 €) + ALDI MILSANI Schlagsahne XXL 3er-Pack (1,99 €).
                 </div>
-                <button class="btn-add-list" onclick="addMealIngredients('wirsing')">+ Zutaten auf Einkaufsliste setzen</button>
+                <button class="btn-add-list" onclick="addMealIngredients('putenpfanne')">+ Zutaten auf Einkaufsliste setzen</button>
             </div>
         </div>
 
@@ -1145,10 +1151,10 @@ def generate_spa_html(deals_data: dict, brochures_manifest: dict, web_dir: str):
         // Meal plan ingredient adder
         function addMealIngredients(mealKey) {{
             const mealMap = {{
-                'bolognese': ['aldi_rinderhack', 'penny_barilla', 'netto_tomaten_xxl'],
-                'chicken': ['penny_haehnchenschenkel', 'aldi_kartoffeln', 'aldi_bio_bananen'],
-                'pasta': ['penny_barilla', 'netto_tomaten_xxl', 'netto_gouda'],
-                'wirsing': ['aldi_wirsingkohl', 'aldi_kartoffeln']
+                'bolognese': ['aldi_rinderhack_xxl', 'aldi_suppengemuese', 'aldi_zwiebeln_rot', 'netto_barilla'],
+                'fischstaebchen': ['netto_fischstaebchen', 'aldi_kartoffeln', 'aldi_bio_gurke'],
+                'pasta': ['netto_barilla', 'penny_bio_tomaten', 'rewe_buko', 'aldi_gouda_xxl'],
+                'putenpfanne': ['aldi_putengeschnetzeltes', 'penny_paprika_mix', 'aldi_schlagsahne_xxl']
             }};
             const ids = mealMap[mealKey] || [];
             ids.forEach(id => {{

@@ -1,0 +1,58 @@
+{
+  "kw": 50,
+  "year": 2026,
+  "validity": "07.12.2026 – 12.12.2026",
+  "target_monday": "2026-12-07",
+  "region": "38685 Langelsheim, Niedersachsen",
+  "timestamp": "2026-12-07 02:14:52",
+  "downloads": [
+    {
+      "store": "ALDI Nord",
+      "branch": "Lange Straße 62, 38685 Langelsheim",
+      "pdf_name": "ALDI_Nord.pdf",
+      "file_path": "C:\\Users\\gorni\\.gemini\\antigravity\\scratch\\einkaufsassistent\\Prospekte\\2026\\KW_50\\ALDI_Nord.pdf",
+      "file_size_mb": 6.21,
+      "pages": 44,
+      "validity": "07.12.2026 – 12.12.2026",
+      "status": "HERUNTERGELADEN UND VERIFIZIERT",
+      "source": "Originalseiten aus digitalem Blätterkatalog (assembliert)",
+      "source_url": "https://onlineprospekt.com/prospekte/aldi-nord/prospekt-07-12-2026/"
+    },
+    {
+      "store": "PENNY",
+      "branch": "Lange Straße 64, 38685 Langelsheim",
+      "pdf_name": "PENNY.pdf",
+      "file_path": "C:\\Users\\gorni\\.gemini\\antigravity\\scratch\\einkaufsassistent\\Prospekte\\2026\\KW_50\\PENNY.pdf",
+      "file_size_mb": 6.36,
+      "pages": 46,
+      "validity": "07.12.2026 – 12.12.2026",
+      "status": "HERUNTERGELADEN UND VERIFIZIERT",
+      "source": "Originalseiten aus digitalem Blätterkatalog (assembliert)",
+      "source_url": "https://onlineprospekt.com/prospekte/penny/prospekt-07-12-2026/"
+    },
+    {
+      "store": "Netto Marken-Discount",
+      "branch": "Ringstraße 34a, 38685 Langelsheim",
+      "pdf_name": "Netto_Marken_Discount.pdf",
+      "file_path": "C:\\Users\\gorni\\.gemini\\antigravity\\scratch\\einkaufsassistent\\Prospekte\\2026\\KW_50\\Netto_Marken_Discount.pdf",
+      "file_size_mb": 9.86,
+      "pages": 71,
+      "validity": "07.12.2026 – 12.12.2026",
+      "status": "HERUNTERGELADEN UND VERIFIZIERT",
+      "source": "Originalseiten aus digitalem Blätterkatalog (assembliert)",
+      "source_url": "https://onlineprospekt.com/prospekte/netto/prospekt-07-12-2026/"
+    },
+    {
+      "store": "REWE",
+      "branch": "Lange Str. 60, 38685 Langelsheim",
+      "pdf_name": "REWE.pdf",
+      "file_path": "C:\\Users\\gorni\\.gemini\\antigravity\\scratch\\einkaufsassistent\\Prospekte\\2026\\KW_50\\REWE.pdf",
+      "file_size_mb": 4.32,
+      "pages": 26,
+      "validity": "07.12.2026 – 12.12.2026",
+      "status": "HERUNTERGELADEN UND VERIFIZIERT",
+      "source": "Originalseiten aus digitalem Blätterkatalog (assembliert)",
+      "source_url": "https://onlineprospekt.com/prospekte/rewe/prospekt-07-12-2026/"
+    }
+  ]
+}
